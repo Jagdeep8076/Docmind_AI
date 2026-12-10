@@ -1,22 +1,51 @@
 # DocMind AI – RAG Document Chat (React + Express + Gemini)
-Documents upload karo, unse sawal pucho. Jawab streaming mein aata hai, source citations ke saath.
 
-## Run
+Upload documents and ask questions about their content. Get real-time streaming answers with source citations.
+
+## How to Run
+
+```bash
+cd server
+npm install
+cp .env.example .env
 ```
-cd server && npm i && cp .env.example .env   # .env mein GEMINI_API_KEY daalo (aistudio.google.com/apikey)
+
+Add your Gemini API key to the `.env` file. You can get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+Start the backend:
+
+```bash
 npm start
-cd ../client && npm i && npm run dev          # http://localhost:5173
 ```
-## Kaise kaam karta hai (interview ke liye)
-1. **Upload** -> text nikalo (pdf-parse) -> 800 char ke chunks (150 overlap).
-2. **Embeddings** -> har chunk ka Gemini embedding vector -> memory store.
-3. **Question** -> embed -> cosine similarity -> top 4 chunks.
-4. **Guard** -> best score < 0.45 ho to "nahi mila" (hallucination rokta hai).
-5. **Generate** -> sirf context se jawab, [1][2] citations, SSE se token-by-token stream.
 
-## Resume bullets
-- Built a RAG document Q&A app (React, Express, Gemini) with chunking, embeddings, cosine-similarity retrieval and source-cited streaming answers.
-- Added a similarity-threshold guardrail to reduce hallucinations and SSE streaming for real-time responses.
+Open a new terminal and start the frontend:
 
-## Next steps (project aur strong banane ke liye)
-MongoDB Atlas Vector Search (persistent store) · 25 test sawal ka eval set + accuracy number · hybrid search + reranking · JWT login · Vercel/Render deploy · demo video.
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the application at: `http://localhost:5173`
+
+## How It Works (For Interviews)
+
+1. **Document Upload** → Extract text from PDF/TXT files using `pdf-parse` and split it into 800-character chunks with a 150-character overlap.
+2. **Embeddings** → Generate Gemini embedding vectors for each chunk and store them in memory.
+3. **Question Processing** → Convert the user's question into an embedding and use cosine similarity to retrieve the top 4 relevant chunks.
+4. **Similarity Guardrail** → If the best similarity score is below 0.45, return a "not found" response to reduce hallucinations.
+5. **Answer Generation** → Generate answers using the retrieved context, include source citations like [1] and [2], and stream responses token by token using Server-Sent Events (SSE).
+
+## Resume Highlights
+
+- Built a Retrieval-Augmented Generation (RAG) document Q&A application using React, Express, and Google Gemini, featuring document chunking, embeddings, cosine similarity-based retrieval, and source-cited streaming responses.
+- Implemented a similarity-threshold guardrail to reduce hallucinations and integrated Server-Sent Events (SSE) for real-time response streaming.
+
+## Future Improvements
+
+- Integrate MongoDB Atlas Vector Search for persistent document storage.
+- Create an evaluation dataset of 25 test questions and measure answer accuracy.
+- Implement hybrid search and reranking for improved retrieval quality.
+- Add JWT-based user authentication.
+- Deploy the application using Vercel and Render.
+- Create a project demo video.
